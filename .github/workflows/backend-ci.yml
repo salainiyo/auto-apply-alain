@@ -11,8 +11,9 @@ permissions:
 
 jobs:
   backend:
-    name: pytest (3.12 + postgres)
+    name: pytest (3.12 + postgres + redis)
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     services:
       postgres:
         image: postgres:16
@@ -26,6 +27,15 @@ jobs:
           --health-cmd "pg_isready -U alain -d auto_apply"
           --health-interval 5s
           --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
           --health-retries 10
     env:
       SECRET_KEY: ci-test-secret-key
@@ -59,6 +69,7 @@ jobs:
   frontend:
     name: frontend build (node 20)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: frontend
