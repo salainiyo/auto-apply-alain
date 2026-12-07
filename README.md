@@ -1,5 +1,8 @@
 # Job Freshness & Application Tracker
 
+[![Backend CI](https://github.com/salainiyo/auto-apply-alain/actions/workflows/backend-ci.yml/badge.svg)](https://github.com/salainiyo/auto-apply-alain/actions/workflows/backend-ci.yml)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)
+
 A full-stack application for tracking job applications and monitoring whether
 job postings are still active, so applications only go to live roles.
 
